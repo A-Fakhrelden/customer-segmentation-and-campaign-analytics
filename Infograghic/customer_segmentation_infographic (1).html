@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Segmentation & Campaign Analytics — Infographic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #16324F;
+      --navy-mid: #1F4E6F;
+      --teal: #2A9D8F;
+      --teal-dark: #21867A;
+      --coral: #D95F4C;
+      --amber: #F4B942;
+      --slate-bg: #EEF3F7;
+      --card-bg: #FFFFFF;
+      --subcard-bg: #F5F8FA;
+      --text-dark: #1E293B;
+      --text-muted: #475569;
+      --border-soft: #DCE4EC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-bg);
+      color: var(--text-dark);
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .poster {
+      max-width: 1320px;
+      margin: 0 auto;
+      background: var(--slate-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(22, 50, 79, 0.16);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #102A43 0%, #1F4E6F 60%, #246A73 100%);
+      color: #FFFFFF;
+      padding: 26px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+
+    .header p {
+      font-size: 1rem;
+      color: #CBD5E1;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .header-badge .ai-box {
+      background: var(--teal);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .header-badge .badge-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #F1F5F9;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr 1fr;
+      gap: 20px;
+      padding: 24px 28px;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #FFFFFF;
+    }
+
+    .card-header.coral { background: var(--coral); }
+    .card-header.teal { background: var(--teal); }
+    .card-header.navy { background: var(--navy-dark); }
+    .card-header.amber { background: var(--amber); color: var(--navy-dark); }
+    .card-header.light {
+      background: #F8FAFC;
+      color: var(--navy-dark);
+      border-bottom: 1px solid var(--border-soft);
+      justify-content: center;
+    }
+
+    .card-body {
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Objectives List */
+    .objectives-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .objectives-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+    }
+
+    .check-icon {
+      color: var(--teal);
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Methodology */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--subcard-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .step-num {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--navy-mid);
+      opacity: 0.65;
+    }
+
+    .step-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .step-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .workflow-arrow-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.8rem;
+      gap: 8px;
+    }
+
+    /* Tools */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .tool-chip {
+      background: var(--subcard-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tool-chip .tool-emoji {
+      font-size: 20px;
+    }
+
+    .tool-chip .tool-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--subcard-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    /* Impact */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .impact-box {
+      background: var(--subcard-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .impact-icon {
+      font-size: 22px;
+    }
+
+    .impact-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .impact-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #102A43 0%, #1F4E6F 100%);
+      color: #FFFFFF;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+
+    .footer-team {
+      font-weight: 600;
+    }
+
+    .footer-team span {
+      color: var(--amber);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .footer-tagline {
+      color: #CBD5E1;
+      font-size: 0.84rem;
+      text-align: right;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .column.center-col {
+        grid-column: span 2;
+        order: 3;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      .header { flex-direction: column; align-items: flex-start; padding: 20px; }
+      .grid { grid-template-columns: 1fr; padding: 16px; }
+      .column.center-col { grid-column: span 1; order: 2; }
+      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer { flex-direction: column; text-align: center; }
+      .footer-tagline { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="header-icon">🎓</div>
+        <div>
+          <h1>CUSTOMER SEGMENTATION &amp; CAMPAIGN ANALYTICS</h1>
+          <p>Data-Driven Retail Marketing • Machine Learning &amp; Behavioral Segmentation</p>
+        </div>
+      </div>
+      <div class="header-badge">
+        <div class="ai-box">AI</div>
+        <div class="badge-text">Advanced Retail<br />Analytics Project</div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Grid -->
+    <main class="grid">
+      <!-- Left Column -->
+      <div class="column">
+        <section class="card">
+          <div class="card-header coral">
+            <span>The Problem</span>
+            <span>⚠️</span>
+          </div>
+          <div class="card-body">
+            A retail company treats all customers identically despite varied purchasing habits, wasting discounts on those who would buy anyway while ignoring high-value and at-risk customers.
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header teal">
+            <span>Proposed Solution</span>
+            <span>💡</span>
+          </div>
+          <div class="card-body">
+            Apply unsupervised machine learning (<strong>K-Means Clustering</strong>) on transaction data to segment customers into distinct behavioral groups, mapping each to targeted marketing campaign recommendations.
+          </div>
+        </section>
+
+        <section class="card" style="flex: 1;">
+          <div class="card-header navy">
+            <span>Project Objectives</span>
+            <span>🎯</span>
+          </div>
+          <div class="card-body">
+            <ul class="objectives-list">
+              <li>
+                <span class="check-icon">✔</span>
+                <span>Prepare transaction data: clean, normalize, and aggregate into customer-level rows</span>
+              </li>
+              <li>
+                <span class="check-icon">✔</span>
+                <span>Engineer behavioral features (RFM &amp; beyond) describing purchase patterns</span>
+              </li>
+              <li>
+                <span class="check-icon">✔</span>
+                <span>Segment customers with K-Means, selecting clusters via Elbow &amp; Silhouette methods</span>
+              </li>
+              <li>
+                <span class="check-icon">✔</span>
+                <span>Deliver an interactive dashboard with actionable campaign recommendations</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Center Column -->
+      <div class="column center-col">
+        <section class="card">
+          <div class="card-header light">Methodology &amp; Workflow</div>
+          <div class="card-body">
+            <div class="workflow-grid">
+              <div class="step-card">
+                <span class="step-num">01</span>
+                <div class="step-icon">🗄️</div>
+                <div class="step-title">Data Collection</div>
+              </div>
+              <div class="step-card">
+                <span class="step-num">02</span>
+                <div class="step-icon">🧹</div>
+                <div class="step-title">Clean &amp; Normalize</div>
+              </div>
+              <div class="step-card">
+                <span class="step-num">03</span>
+                <div class="step-icon">👥</div>
+                <div class="step-title">Customer Aggregation</div>
+              </div>
+              <div class="step-card">
+                <span class="step-num">04</span>
+                <div class="step-icon">📊</div>
+                <div class="step-title">Feature Engineering</div>
+              </div>
+            </div>
+
+            <div class="workflow-arrow-row">
+              <span>────────────────────────</span>
+              <span>⬇ Next Phase ⬇</span>
+              <span>────────────────────────</span>
+            </div>
+
+            <div class="workflow-grid">
+              <div class="step-card">
+                <span class="step-num">05</span>
+                <div class="step-icon">📈</div>
+                <div class="step-title">EDA</div>
+              </div>
+              <div class="step-card">
+                <span class="step-num">06</span>
+                <div class="step-icon">🧩</div>
+                <div class="step-title">K-Means + Elbow / Silhouette</div>
+              </div>
+              <div class="step-card">
+                <span class="step-num">07</span>
+                <div class="step-icon">🏷️</div>
+                <div class="step-title">Customer Segments</div>
+              </div>
+              <div class="step-card">
+                <span class="step-num">08</span>
+                <div class="step-icon">💻</div>
+                <div class="step-title">Dashboard &amp; Recommendations</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="flex: 1;">
+          <div class="card-header light">Tools &amp; Technologies</div>
+          <div class="card-body">
+            <div class="tools-grid">
+              <div class="tool-chip">
+                <span class="tool-emoji">🐍</span>
+                <span class="tool-name">Python</span>
+              </div>
+              <div class="tool-chip">
+                <span class="tool-emoji">🐼</span>
+                <span class="tool-name">Pandas</span>
+              </div>
+              <div class="tool-chip">
+                <span class="tool-emoji">🔢</span>
+                <span class="tool-name">NumPy</span>
+              </div>
+              <div class="tool-chip">
+                <span class="tool-emoji">🤖</span>
+                <span class="tool-name">scikit-learn</span>
+              </div>
+              <div class="tool-chip">
+                <span class="tool-emoji">🐘</span>
+                <span class="tool-name">PostgreSQL</span>
+              </div>
+              <div class="tool-chip">
+                <span class="tool-emoji">📉</span>
+                <span class="tool-name">Plotly Dash</span>
+              </div>
+              <div class="tool-chip">
+                <span class="tool-emoji">🐙</span>
+                <span class="tool-name">Git &amp; GitHub</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="column">
+        <section class="card">
+          <div class="card-header amber">
+            <span>Results &amp; Metrics</span>
+            <span>📊</span>
+          </div>
+          <div class="card-body">
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-label">Optimal Clusters</div>
+                <div class="metric-value">4 Segments</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Top Segment Revenue</div>
+                <div class="metric-value">£1,173,483</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Avg Order Value (Top)</div>
+                <div class="metric-value">£200.73</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Silhouette Score</div>
+                <div class="metric-value">0.37</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="flex: 1;">
+          <div class="card-header light">Impact &amp; Business Value</div>
+          <div class="card-body">
+            <div class="impact-grid">
+              <div class="impact-box">
+                <div class="impact-icon">🎯</div>
+                <div class="impact-title">Targeted Campaigns</div>
+                <div class="impact-desc">vs. random discounts</div>
+              </div>
+              <div class="impact-box">
+                <div class="impact-icon">💰</div>
+                <div class="impact-title">Reduced Discount Waste</div>
+                <div class="impact-desc">on organic buyers</div>
+              </div>
+              <div class="impact-box">
+                <div class="impact-icon">🛡️</div>
+                <div class="impact-title">Churn Risk Detection</div>
+                <div class="impact-desc">retain at-risk buyers</div>
+              </div>
+              <div class="impact-box">
+                <div class="impact-icon">📈</div>
+                <div class="impact-title">Data-Driven Decisions</div>
+                <div class="impact-desc">backed by actual behavior</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-team">
+        <span>PROJECT TEAM:</span>
+        Ahmed Fakhrelden • Yahia Sherief • Ahmed Magdy • Mohamed Hesham • Ahmed Elnazer • Mahmoud Sayed
+      </div>
+      <div class="footer-tagline">
+        Empowering Retail Marketing through<br />Machine Learning &amp; Customer Intelligence
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
