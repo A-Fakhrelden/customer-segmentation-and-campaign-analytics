@@ -66,13 +66,13 @@ This project uses **unsupervised learning (K-Means clustering)** on customer tra
 
 | Column | Type | Meaning |
 |--------|------|---------|
-| `Invoice` | string | Invoice number (unique per transaction). A leading **C** marks a cancellation/return |
+| `InvoiceNo` | string | Invoice number (unique per transaction). A leading **C** marks a cancellation/return |
 | `StockCode` | string | Product (item) code |
 | `Description` | string | Product name |
 | `Quantity` | integer | Units purchased per line (negative for returns) |
 | `InvoiceDate` | datetime | Date and time of the invoice |
-| `Price` | float | Unit price in pounds sterling (£) |
-| `Customer ID` | float | Unique customer identifier (missing for many rows) |
+| `UnitPrice` | float | Unit price in pounds sterling (£) |
+| `CustomerID` | float | Unique customer identifier (missing for many rows) |
 | `Country` | string | Country where the customer resides |
 
 ### 🧹 Planned Cleaning Steps
