@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Retail - Customer Segmentation Dashboard</title>
+<style>
+  :root { --ink:#191919; --muted:#666; --grid:#e6e6e6; --bg:#f5f6f8; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; padding:18px 24px; }
+  h1 { margin:0 0 2px; font-size:24px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:14px; }
+  .card { background:var(--card); border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); padding:6px; }
+  .filters { display:flex; gap:20px; flex-wrap:wrap; padding:12px; align-items:flex-start; }
+  .lbl { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--grid); border-radius:16px; padding:4px 10px; margin:0 6px 6px 0; font-size:13px; cursor:pointer; user-select:none; background:#fff; }
+  .chip i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .chip.on { background:#eef4fd; border-color:#257de0; }
+  select[multiple] { min-width:230px; height:92px; font-size:13px; border:1px solid var(--grid); border-radius:6px; }
+  input[type=date], input[type=text] { padding:7px 9px; border:1px solid var(--grid); border-radius:6px; font-size:13px; }
+  button { padding:6px 10px; border:1px solid var(--grid); background:#fff; border-radius:6px; cursor:pointer; font-size:12px; }
+  .kpis { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+  .kpi { flex:1; min-width:150px; background:var(--card); border-radius:10px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .kpi .l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .kpi .v { font-size:26px; font-weight:600; margin-top:4px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(480px,1fr)); gap:14px; margin-top:14px; }
+  .toggle { padding:8px 12px 0; font-size:13px; } .toggle label { margin-right:14px; cursor:pointer; }
+  .plot { width:100%; height:400px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th { text-align:left; background:var(--bg); padding:8px; font-weight:600; } td { padding:8px; border-bottom:1px solid var(--grid); vertical-align:top; }
+  .tiles { display:flex; flex-wrap:wrap; gap:8px; } .tile { padding:6px 12px; border-left:3px solid var(--grid); } .tile small { display:block; color:var(--muted); font-size:11px; } .tile b { font-weight:600; }
+  .pad { padding:10px 12px; } .muted { color:var(--muted); } .err { color:#b3261e; }
+  @media (max-width:560px){ .grid2 { grid-template-columns:1fr; } body{padding:12px;} }
+</style>
+</head>
+<body>
+<!--__BANNER__-->
+<h1>Online Retail - Customer Segmentation</h1>
+<div class="sub" id="sub"></div>
+
+<div class="card"><div class="filters">
+  <div><div class="lbl">Segment (click to toggle; none = all)</div><div id="segChips"></div></div>
+  <div><div class="lbl">Country (Ctrl/Cmd-click for several; none = all)</div><select id="fCountry" multiple></select> <button id="clearCountry">Clear</button></div>
+  <div><div class="lbl">Date range</div><input type="date" id="fStart"> to <input type="date" id="fEnd"> <button id="resetDates">Reset</button></div>
+</div></div>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">Total revenue</div><div class="v" id="kRev"></div></div>
+  <div class="kpi"><div class="l">Customers</div><div class="v" id="kCust"></div></div>
+  <div class="kpi"><div class="l">Orders</div><div class="v" id="kOrd"></div></div>
+  <div class="kpi"><div class="l">Avg order value</div><div class="v" id="kAov"></div></div>
+  <div class="kpi"><div class="l">Segments</div><div class="v" id="kSeg"></div></div>
+  <div class="kpi"><div class="l">Top segment revenue share</div><div class="v" id="kTop"></div></div>
+</div>
+
+<div class="card pad" style="margin-top:14px">
+  <b>Customer lookup</b> <span class="muted">(ignores the filters above)</span><br><br>
+  <input type="text" id="lookup" placeholder="Enter a Customer ID, e.g. 12347" style="width:280px">
+  <div id="lookupOut" style="margin-top:10px" class="muted">Type a Customer ID and press Enter.</div>
+</div>
+
+<div class="grid2">
+  <div class="card"><div id="gElbow" class="plot"></div></div>
+  <div class="card"><div class="toggle"><label><input type="radio" name="sv" value="2d" checked> 2D (PCA)</label><label><input type="radio" name="sv" value="3d"> 3D (R, F, M)</label></div><div id="gScatter" class="plot"></div></div>
+</div>
+<div class="grid2">
+  <div class="card"><div id="gShare" class="plot"></div></div>
+  <div class="card"><div class="toggle"><label><input type="radio" name="rv" value="bar" checked> Bar</label><label><input type="radio" name="rv" value="radar"> Radar</label></div><div id="gRfm" class="plot"></div></div>
+</div>
+<div class="grid2">
+  <div class="card"><div id="gTrend" class="plot"></div></div>
+  <div class="card"><div id="gCountry" class="plot"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="toggle">Segment for top products: <select id="prodSeg"></select> <span class="muted">(top-200 products by gross sales; date filter applies by month)</span></div><div id="gProd" class="plot"></div></div>
+<div class="card" style="margin-top:14px"><div class="pad"><b>Segment profile and recommended campaign</b></div><div class="pad" style="overflow-x:auto" id="tProfile"></div></div>
+
+<script>/*__PLOTLY__*/</script>
+<script>
+const D = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const SEG = D.segs, COL = D.colors, NS = SEG.length;
+const C = D.cust, CD = D.cd, P = D.prod;
+const INK="#191919", MUTED="#666666", GRID="#e6e6e6", FONT="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif";
+const money = x => "£" + Math.round(x).toLocaleString("en-GB");
+const pct = (x,d=0) => (x*100).toFixed(d) + "%";
+const cfg = {displayModeBar:false, responsive:true};
+
+const state = {segs:new Set(), ctry:new Set(), start:D.days[0], end:D.days[D.days.length-1]};
+
+// ---------- filters
+function applyFilter() {
+  const rows = [];
+  const dayOk = D.days.map(d => d >= state.start && d <= state.end);
+  for (let i=0;i<CD.d.length;i++) {
+    if (!dayOk[CD.d[i]]) continue;
+    if (state.ctry.size && !state.ctry.has(CD.k[i])) continue;
+    if (state.segs.size && !state.segs.has(C.seg[CD.c[i]])) continue;
+    rows.push(i);
+  }
+  return rows;
+}
+function layoutBase(title, h) {
+  return {title:{text:title,x:0,font:{size:15,color:INK}}, height:h||380, margin:{l:70,r:25,t:60,b:70},
+    paper_bgcolor:"#fff", plot_bgcolor:"#fff", font:{family:FONT,color:MUTED,size:12},
+    legend:{orientation:"h",y:-0.3,yanchor:"top",font:{color:INK}}, hoverlabel:{bgcolor:"#fff",font:{color:INK}},
+    xaxis:{gridcolor:GRID,zeroline:false,linecolor:GRID,automargin:true}, yaxis:{gridcolor:GRID,zeroline:false,linecolor:GRID,automargin:true}};
+}
+function empty(id, title) {
+  const l = layoutBase(title); l.xaxis.visible=false; l.yaxis.visible=false; l.showlegend=false;
+  l.annotations=[{text:"No data for the current filters",showarrow:false,font:{size:14,color:MUTED}}];
+  Plotly.react(id, [], l, cfg);
+}
+
+// ---------- render everything
+function render() {
+  const rows = applyFilter();
+  const custSet = new Set(); const segRev = new Array(NS).fill(0); const segCust = Array.from({length:NS},()=>new Set());
+  let net=0, gross=0, orders=0;
+  for (const i of rows) {
+    const c = CD.c[i], s = C.seg[c];
+    custSet.add(c); segCust[s].add(c); segRev[s]+=CD.net[i]; net+=CD.net[i]; gross+=CD.gross[i]; orders+=CD.o[i];
+  }
+  const nSeg = segCust.filter(s=>s.size>0).length;
+  $("kRev").textContent = rows.length ? money(net) : "-";
+  $("kCust").textContent = rows.length ? custSet.size.toLocaleString("en-GB") : "-";
+  $("kOrd").textContent = rows.length ? orders.toLocaleString("en-GB") : "-";
+  $("kAov").textContent = rows.length && orders ? money(gross/orders) : "-";
+  $("kSeg").textContent = rows.length ? nSeg : "-";
+  $("kTop").textContent = rows.length && net ? pct(Math.max(...segRev)/net) : "-";
+
+  const ctx = {rows, custSet, segRev, segCust, net};
+  drawScatter(ctx); drawShare(ctx); drawRfm(ctx); drawTrend(ctx); drawCountry(ctx); drawProducts(); drawTable(ctx);
+}
+
+// ---------- charts
+function drawElbow() {
+  const S = D.scores;
+  const t1 = {x:S.k,y:S.inertia,mode:"lines+markers",line:{color:COL[0],width:2},marker:{size:8},xaxis:"x",yaxis:"y",hovertemplate:"k=%{x}<br>inertia=%{y:,.0f}<extra></extra>"};
+  const t2 = {x:S.k,y:S.sil,mode:"lines+markers",line:{color:COL[1],width:2},marker:{size:8},xaxis:"x2",yaxis:"y2",hovertemplate:"k=%{x}<br>silhouette=%{y:.3f}<extra></extra>"};
+  const l = layoutBase("Choosing the number of clusters (chosen k = "+D.K+")", 380);
+  l.showlegend=false;
+  l.xaxis={domain:[0,0.44],title:{text:"k (clusters)"},dtick:1,gridcolor:GRID}; l.yaxis={title:{text:"Inertia (elbow)"},gridcolor:GRID};
+  l.xaxis2={domain:[0.56,1],title:{text:"k (clusters)"},dtick:1,gridcolor:GRID,anchor:"y2"}; l.yaxis2={title:{text:"Silhouette"},gridcolor:GRID,anchor:"x2"};
+  l.shapes=[{type:"line",xref:"x",yref:"paper",x0:D.K,x1:D.K,y0:0,y1:1,line:{color:MUTED,dash:"dash",width:1}},
+            {type:"line",xref:"x2",yref:"paper",x0:D.K,x1:D.K,y0:0,y1:1,line:{color:MUTED,dash:"dash",width:1}}];
+  Plotly.newPlot("gElbow",[t1,t2],l,cfg);
+}
+function drawScatter(ctx) {
+  const view = document.querySelector('input[name=sv]:checked').value;
+  if (!ctx.rows.length) return empty("gScatter","Customer segments");
+  let ids = [...ctx.custSet]; if (ids.length>3000) { const step=ids.length/3000; ids = Array.from({length:3000},(_,i)=>ids[Math.floor(i*step)]); }
+  const traces = [];
+  for (let s=0;s<NS;s++) {
+    const g = ids.filter(c=>C.seg[c]===s); if (!g.length) continue;
+    const cd = g.map(c=>[C.id[c],C.R[c],C.F[c],C.M[c]]);
+    const hover = "Customer %{customdata[0]}<br>Recency %{customdata[1]:.0f}d<br>Orders %{customdata[2]}<br>Spend £%{customdata[3]:,.0f}<extra>"+SEG[s]+"</extra>";
+    if (view==="3d") traces.push({type:"scatter3d",mode:"markers",name:SEG[s],x:g.map(c=>C.R[c]),y:g.map(c=>C.F[c]),z:g.map(c=>C.M[c]),customdata:cd,hovertemplate:hover,marker:{size:3,color:COL[s],opacity:.8}});
+    else traces.push({type:"scatter",mode:"markers",name:SEG[s],x:g.map(c=>C.pc1[c]),y:g.map(c=>C.pc2[c]),customdata:cd,hovertemplate:hover,marker:{size:7,color:COL[s],opacity:.75,line:{width:1,color:"#fff"}}});
+  }
+  const l = layoutBase(view==="3d"?"Segments in RFM space (log axes for F and M)":"Segments in PCA space (scaled RFM)", 400);
+  if (view==="3d") l.scene={xaxis:{title:"Recency (days)"},yaxis:{title:"Frequency",type:"log"},zaxis:{title:"Monetary (£)",type:"log"}};
+  else { l.xaxis.title="PC1 ("+pct(D.pcaVar[0])+" of variance)"; l.yaxis.title="PC2 ("+pct(D.pcaVar[1])+" of variance)"; }
+  Plotly.react("gScatter", traces, l, cfg);
+}
+function drawShare(ctx) {
+  if (!ctx.rows.length) return empty("gShare","Customers and revenue share by segment");
+  const idx = [...Array(NS).keys()].filter(s=>ctx.segCust[s].size>0);
+  const tc = idx.reduce((a,s)=>a+ctx.segCust[s].size,0), tr = idx.reduce((a,s)=>a+ctx.segRev[s],0);
+  const x = idx.map(s=>SEG[s]);
+  const l = layoutBase("Customers and revenue share by segment"); l.barmode="group"; l.bargap=.35; l.yaxis.tickformat=".0%"; l.margin.b=110; l.xaxis.tickangle=-25;
+  Plotly.react("gShare",[
+    {type:"bar",name:"% of customers",x,y:idx.map(s=>ctx.segCust[s].size/tc),customdata:idx.map(s=>ctx.segCust[s].size),marker:{color:"#257de0"},hovertemplate:"%{x}<br>%{y:.1%} of customers (%{customdata:,})<extra></extra>"},
+    {type:"bar",name:"% of revenue",x,y:idx.map(s=>ctx.segRev[s]/tr),customdata:idx.map(s=>ctx.segRev[s]),marker:{color:"#f47230"},hovertemplate:"%{x}<br>%{y:.1%} of revenue (£%{customdata:,.0f})<extra></extra>"}], l, cfg);
+}
+function segMeans(ctx) {
+  const out = [];
+  for (let s=0;s<NS;s++) { const g=[...ctx.segCust[s]]; if(!g.length) continue;
+    const m = f => g.reduce((a,c)=>a+f(c),0)/g.length;
+    out.push({s, n:g.length, R:m(c=>C.R[c]), F:m(c=>C.F[c]), M:m(c=>C.M[c]), RR:m(c=>C.RR[c])}); }
+  return out;
+}
+function drawRfm(ctx) {
+  const view = document.querySelector('input[name=rv]:checked').value;
+  if (!ctx.rows.length) return empty("gRfm","RFM averages per segment");
+  const m = segMeans(ctx), metrics=[["R","Recency (days)"],["F","Frequency (orders)"],["M","Monetary (£)"]];
+  if (view==="radar") {
+    const mx = {R:Math.max(...m.map(r=>r.R)),F:Math.max(...m.map(r=>r.F)),M:Math.max(...m.map(r=>r.M))};
+    const tr = m.map(r=>({type:"scatterpolar",name:SEG[r.s],line:{color:COL[r.s],width:2},theta:["Recency","Frequency","Monetary","Recency"],r:[r.R/mx.R,r.F/mx.F,r.M/mx.M,r.R/mx.R],
+      customdata:[r.R,r.F,r.M,r.R],hovertemplate:SEG[r.s]+"<br>%{theta}: %{customdata:,.1f}<extra></extra>"}));
+    const l = layoutBase("RFM profile per segment (each axis relative to its maximum)"); l.polar={radialaxis:{range:[0,1],gridcolor:GRID,showticklabels:false}};
+    return Plotly.react("gRfm", tr, l, cfg);
+  }
+  const tr = [], l = layoutBase("RFM averages per segment"); l.annotations=[]; l.margin.t=85; const dom=[[0,.27],[.37,.64],[.74,1]];
+  metrics.forEach(([k,name],j)=>{
+    tr.push({type:"bar",x:m.map(r=>SEG[r.s]),y:m.map(r=>r[k]),marker:{color:m.map(r=>COL[r.s])},showlegend:false,xaxis:"x"+(j?j+1:""),yaxis:"y"+(j?j+1:""),hovertemplate:"%{x}<br>"+name+": %{y:,.1f}<extra></extra>"});
+    l["xaxis"+(j?j+1:"")]={domain:dom[j],showticklabels:false,gridcolor:GRID,anchor:"y"+(j?j+1:"")}; l["yaxis"+(j?j+1:"")]={gridcolor:GRID,anchor:"x"+(j?j+1:""),automargin:true};
+    l.annotations.push({text:name,x:(dom[j][0]+dom[j][1])/2,xref:"paper",y:1.15,yref:"paper",showarrow:false,font:{size:13,color:MUTED}});
+  });
+  m.forEach(r=>tr.push({type:"bar",x:[null],y:[null],name:SEG[r.s],marker:{color:COL[r.s]}}));
+  l.showlegend=true;
+  Plotly.react("gRfm", tr, l, cfg);
+}
+function drawTrend(ctx) {
+  if (!ctx.rows.length) return empty("gTrend","Monthly revenue by segment");
+  const acc = Array.from({length:NS},()=>({}));
+  for (const i of ctx.rows) { const s=C.seg[CD.c[i]], m=CD.mon[i]; acc[s][m]=(acc[s][m]||0)+CD.net[i]; }
+  const tr = [];
+  for (let s=0;s<NS;s++) { const ks=Object.keys(acc[s]).map(Number).sort((a,b)=>a-b); if(!ks.length) continue;
+    tr.push({type:"scatter",mode:"lines+markers",name:SEG[s],x:ks.map(k=>D.months[k]),y:ks.map(k=>acc[s][k]),line:{color:COL[s],width:2},marker:{size:6},hovertemplate:"%{x|%b %Y}<br>"+SEG[s]+": £%{y:,.0f}<extra></extra>"}); }
+  const l = layoutBase("Monthly revenue by segment"); l.yaxis.tickprefix="£"; l.yaxis.tickformat=",.0f"; l.hovermode="x unified";
+  Plotly.react("gTrend", tr, l, cfg);
+}
+function drawCountry(ctx) {
+  if (!ctx.rows.length) return empty("gCountry","Revenue by country and segment (top 10 countries)");
+  const byC = {};
+  for (const i of ctx.rows) { const k=CD.k[i], s=C.seg[CD.c[i]]; (byC[k]=byC[k]||new Array(NS).fill(0))[s]+=CD.net[i]; }
+  const top = Object.keys(byC).map(Number).sort((a,b)=>byC[b].reduce((x,y)=>x+y,0)-byC[a].reduce((x,y)=>x+y,0)).slice(0,10).reverse();
+  const names = top.map(k=>D.countries[k]);
+  const tr = []; for (let s=0;s<NS;s++) { const v=top.map(k=>byC[k][s]); if(v.every(x=>x===0)) continue;
+    tr.push({type:"bar",orientation:"h",name:SEG[s],y:names,x:v,marker:{color:COL[s],line:{color:"#fff",width:2}},hovertemplate:"%{y}<br>"+SEG[s]+": £%{x:,.0f}<extra></extra>"}); }
+  const l = layoutBase("Revenue by country and segment (top 10 countries)"); l.barmode="stack"; l.xaxis.tickprefix="£"; l.xaxis.tickformat=",.0f";
+  l.yaxis.categoryorder="array"; l.yaxis.categoryarray=names;
+  Plotly.react("gCountry", tr, l, cfg);
+}
+function drawProducts() {
+  const s = +$("prodSeg").value, acc = {}, units = {};
+  const monOk = D.months.map(m => { const d0=new Date(m), d1=new Date(d0.getFullYear(), d0.getMonth()+1, 0).toISOString().slice(0,10); return d1 >= state.start && m <= state.end; });
+  for (let i=0;i<P.p.length;i++) {
+    if (P.seg[i]!==s || !monOk[P.mon[i]]) continue; if (state.ctry.size && !state.ctry.has(P.k[i])) continue;
+    acc[P.p[i]]=(acc[P.p[i]]||0)+P.rev[i]; units[P.p[i]]=(units[P.p[i]]||0)+P.units[i]; }
+  const top = Object.keys(acc).map(Number).sort((a,b)=>acc[b]-acc[a]).slice(0,10).reverse();
+  const title = "Top 10 products - "+SEG[s];
+  if (!top.length) return empty("gProd", title);
+  const l = layoutBase(title, 400); l.xaxis.tickprefix="£"; l.xaxis.tickformat=",.0f"; l.showlegend=false; l.margin.l=260;
+  Plotly.react("gProd",[{type:"bar",orientation:"h",y:top.map(p=>P.names[p]),x:top.map(p=>acc[p]),customdata:top.map(p=>units[p]),marker:{color:COL[s]},hovertemplate:"%{y}<br>£%{x:,.0f} (%{customdata:,.0f} units)<extra></extra>"}], l, cfg);
+}
+function drawTable(ctx) {
+  if (!ctx.rows.length) { $("tProfile").innerHTML='<span class="muted">No data for the current filters.</span>'; return; }
+  const m = segMeans(ctx), tot = m.reduce((a,r)=>a+ctx.segRev[r.s],0);
+  $("tProfile").innerHTML = "<table><tr><th>Segment</th><th>Customers</th><th>Avg recency (days)</th><th>Avg orders</th><th>Avg spend</th><th>Return rate</th><th>Revenue</th><th>Revenue share</th><th style='min-width:320px'>Recommended campaign</th></tr>" +
+    m.map(r=>`<tr><td><span class="chip" style="cursor:default"><i style="background:${COL[r.s]}"></i>${SEG[r.s]}</span></td><td>${r.n.toLocaleString("en-GB")}</td><td>${Math.round(r.R)}</td><td>${r.F.toFixed(1)}</td><td>${money(r.M)}</td><td>${pct(r.RR,1)}</td><td>${money(ctx.segRev[r.s])}</td><td>${tot?pct(ctx.segRev[r.s]/tot):"-"}</td><td>${D.campaigns[SEG[r.s]]}</td></tr>`).join("") + "</table>";
+}
+
+// ---------- lookup
+const idIndex = new Map(C.id.map((id,i)=>[id,i]));
+function lookup() {
+  const v = $("lookup").value.trim().replace(/\.0$/,""), out = $("lookupOut");
+  if (!v) { out.className="muted"; out.textContent="Type a Customer ID and press Enter."; return; }
+  if (!idIndex.has(v)) { out.className="err"; out.textContent="Customer "+v+" not found (it may have been removed during cleaning)."; return; }
+  const i = idIndex.get(v), s = C.seg[i]; out.className="";
+  const items = [["Segment",SEG[s]],["Country",D.countries[C.country[i]]],["Recency",Math.round(C.R[i])+" days"],["Frequency",C.F[i]+" orders"],["Monetary",money(C.M[i])],["Avg order value",money(C.AOV[i])],["Return rate",pct(C.RR[i],1)],["Last purchase",C.last[i]]];
+  out.innerHTML = '<div class="tiles">'+items.map(([k,val])=>`<div class="tile" style="border-left-color:${k==="Segment"?COL[s]:"#e6e6e6"}"><small>${k}</small><b>${val}</b></div>`).join("")+'</div><div style="margin-top:10px"><b>Recommended campaign: </b>'+D.campaigns[SEG[s]]+'</div>';
+}
+
+// ---------- wiring
+function init() {
+  $("sub").textContent = D.nCust.toLocaleString("en-GB")+" customers, "+NS+" segments (RFM + K-Means, k="+D.K+"). Revenue is net of returns unless stated.";
+  $("segChips").innerHTML = SEG.map((s,i)=>`<span class="chip" data-i="${i}"><i style="background:${COL[i]}"></i>${s}</span>`).join("");
+  document.querySelectorAll("#segChips .chip").forEach(el=>el.onclick=()=>{ const i=+el.dataset.i; state.segs.has(i)?state.segs.delete(i):state.segs.add(i); el.classList.toggle("on"); render(); });
+  $("fCountry").innerHTML = D.countries.map((c,i)=>`<option value="${i}">${c}</option>`).join("");
+  $("fCountry").onchange = () => { state.ctry = new Set([...$("fCountry").selectedOptions].map(o=>+o.value)); render(); };
+  $("clearCountry").onclick = () => { [...$("fCountry").options].forEach(o=>o.selected=false); state.ctry.clear(); render(); };
+  const d0=D.days[0], d1=D.days[D.days.length-1];
+  [$("fStart"),$("fEnd")].forEach(e=>{e.min=d0;e.max=d1;}); $("fStart").value=d0; $("fEnd").value=d1;
+  $("fStart").onchange=()=>{state.start=$("fStart").value||d0; render();}; $("fEnd").onchange=()=>{state.end=$("fEnd").value||d1; render();};
+  $("resetDates").onclick=()=>{$("fStart").value=d0;$("fEnd").value=d1;state.start=d0;state.end=d1;render();};
+  $("prodSeg").innerHTML = SEG.map((s,i)=>`<option value="${i}">${s}</option>`).join(""); $("prodSeg").onchange=drawProducts;
+  document.querySelectorAll("input[name=sv],input[name=rv]").forEach(e=>e.onchange=render);
+  $("lookup").addEventListener("keydown",e=>{ if(e.key==="Enter") lookup(); }); $("lookup").onchange=lookup;
+  drawElbow(); render();
+}
+init();
+</script>
+</body>
+</html>
