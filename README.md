@@ -169,24 +169,29 @@ flowchart LR
 ## 📁 Repository Structure
 
 ```
-customer-segmentation/
+customer-segmentation-and-campaign-analytics/
 ├── data/
-│   ├── raw/                  # original dataset (not committed if large)
-│   └── processed/            # cleaned & aggregated data
+│   └── data.rar                          # raw Online Retail II dataset (compressed)
 ├── notebooks/
-│   └── customer_segmentation.ipynb
+│   ├── online_retail_cleaning_final.ipynb   # data cleaning
+│   ├── retail_analysis_segmentation.ipynb   # analysis & segmentation
+│   ├── pipeline.py                          # end-to-end pipeline script
+│   └── insights.md                          # key findings
 ├── sql/
-│   ├── 01_create_tables.sql
-│   ├── 02_load_data.sql
-│   ├── 03_customer_features.sql
-│   └── 04_segment_analysis.sql
+│   └── online_retail_sql_analysis.ipynb     # SQL analysis
+├── models/
+│   ├── customer_segmentation_simple.ipynb   # K-Means model
+│   ├── customer_clusters.csv                # customers with assigned cluster
+│   └── streamlit_deploy/                    # Streamlit app + saved model
 ├── dashboard/
-│   └── app.py                # Plotly Dash app
-├── api/                      # optional: segment prediction API
-├── reports/
-│   ├── segment_profiles.md
-│   └── business_recommendations.md
-├── requirements.txt
+│   ├── dashboard.html                       # interactive dashboard
+│   └── *.csv                                # segment, summary & k-selection tables
+├── infographic/
+│   ├── customer_segmentation_infographic.html
+│   └── customer_segmentation_infographic.png
+├── docs/
+│   ├── Customer_Segmentation_Simple_Presentation.pptx
+│   └── Steps_of_Work.pdf
 └── README.md
 ```
 
