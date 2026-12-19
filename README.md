@@ -241,13 +241,16 @@ python dashboard/app.py
 
 ---
 
-## 👤 Author
+## 👥 Authors
 
-**Ahmed Fakhrelden**
-Junior Data Analyst | Python • SQL • Power BI • Machine Learning
-
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=flat&logo=github)](https://github.com/<your-username>)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin)](https://linkedin.com/in/<your-profile>)
+| # | Name |
+|---|------|
+| 1 | **Ahmed Fakhrelden** |
+| 2 | **Yahia Shreif** |
+| 3 | **Ahmed Magdy** |
+| 4 | **Mahmoud Sayed** |
+| 5 | **Ahmed El Nazer** |
+| 6 | **Mohamed Hesham** |
 
 ---
 
