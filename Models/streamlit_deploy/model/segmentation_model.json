@@ -1,0 +1,98 @@
+{
+  "features": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "scaler_mean": [
+    4.468668263680135,
+    1.5476988078232277,
+    6.8084545714039635
+  ],
+  "scaler_scale": [
+    1.529053756945679,
+    0.8078759280135129,
+    1.375943546253456
+  ],
+  "centers": [
+    [
+      -0.887994802957232,
+      -0.29656250119840777,
+      -0.22909030977876368
+    ],
+    [
+      0.46667228873327893,
+      0.2100178540038484,
+      0.3749496101441272
+    ],
+    [
+      -1.0743336413936297,
+      1.4978091252483061,
+      1.3311839863858428
+    ],
+    [
+      0.8824148107780981,
+      -0.8791420145108159,
+      -0.9429339031958451
+    ]
+  ],
+  "segment_names": {
+    "2": "Champions",
+    "0": "New & Developing",
+    "3": "Lost / One-time",
+    "1": "At Risk"
+  },
+  "campaigns": {
+    "Champions": "Loyalty: VIP tiers, early access, referral rewards (no deep discounts)",
+    "At Risk": "Retention: reminders with their usual products, personal outreach for big accounts",
+    "New & Developing": "Onboarding: welcome series, second-order incentive, loyalty programme invite",
+    "Lost / One-time": "Low-cost win-back: cheap email with a discount, stop if no response"
+  },
+  "metrics": {
+    "Silhouette": 0.37,
+    "Davies-Bouldin": 0.93,
+    "Stability": 0.98
+  },
+  "profile": [
+    {
+      "Segment": "New & Developing",
+      "Customers": 1258,
+      "Recency": 24.0,
+      "Frequency": 3.0,
+      "Monetary": 716.46,
+      "Revenue": 1054402.61,
+      "% Customers": 21.5189873418,
+      "% Revenue": 6.2681851154
+    },
+    {
+      "Segment": "At Risk",
+      "Customers": 1446,
+      "Recency": 185.0,
+      "Frequency": 4.0,
+      "Monetary": 1449.59,
+      "Revenue": 2770438.4,
+      "% Customers": 24.7348614437,
+      "% Revenue": 16.4696298902
+    },
+    {
+      "Segment": "Champions",
+      "Customers": 1190,
+      "Recency": 17.0,
+      "Frequency": 13.0,
+      "Monetary": 4889.43,
+      "Revenue": 12379122.96,
+      "% Customers": 20.3557988368,
+      "% Revenue": 73.5910870699
+    },
+    {
+      "Segment": "Lost / One-time",
+      "Customers": 1952,
+      "Recency": 402.0,
+      "Frequency": 1.0,
+      "Monetary": 274.375,
+      "Revenue": 617533.65,
+      "% Customers": 33.3903523777,
+      "% Revenue": 3.6710979245
+    }
+  ]
+}
